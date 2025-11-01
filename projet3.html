@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Galerie de photos</h1>
+<h2>Nature et paysages</h2>
+</body>
+</html>
+
+
+
+
+<div id="image">Hover over an image below to display here.</div>
+
+
+
+
+
+
+
+<div class="gallery">
+  <img src="img1.jpg" alt="Coucher de soleil sur la plage" class="preview" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  <img src="img2.jpg" alt="Forêt brumeuse" class="preview" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  <img src="img3.jpg" alt="Montagne enneigée" class="preview" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  <img src="img4.jpg" alt="Ville illuminée la nuit" class="preview" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  <img src="img5.jpg" alt="Champs de fleurs colorées" class="preview" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  <img src="img6.jpg" alt="Cascade dans la jungle" class="preview" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+</div>
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie interactive accessible</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<script>window.onload = addTabFocus;
+
+function addTabFocus() {
+  console.log("Page chargée - ajout des attributs tabindex");
+
+  let images = document.querySelectorAll(".preview");
+  for (let i = 0; i < images.length; i++) {
+    images[i].setAttribute("tabindex", "0");
+  }
+}
+function upDate(previewPic) {
+  let imageDiv = document.getElementById("image");
+  console.log("upDate déclenché pour :", previewPic.alt);
+
+  imageDiv.innerHTML = previewPic.alt;
+  imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+}
+
+function unDo() {
+  let imageDiv = document.getElementById("image");
+  imageDiv.style.backgroundImage = "url('')";
+  imageDiv.innerHTML = "Hover over an image below to display here.";
+}
+
+</script>
